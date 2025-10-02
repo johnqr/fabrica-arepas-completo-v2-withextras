@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fábrica de Arepas</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header container"> 
+    <a class="logo" href="#">
+      <img src="{% static 'images/logo.png' %}" alt="Logo Arepas">
+      <span class="site-title">Fábrica Arepas Doña Diana</span>
+    </a>
+    <nav class="site-nav">
+      <ul>
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#about">Nosotros</a></li>
+        <li><a href="#testimonials">Opiniones</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="https://wa.me/573101234567?text=Hola%20quiero%20hacer%20un%20pedido%20🍽️" 
+     class="whatsapp-float" target="_blank">
+    💬
+  </a>
+
+  <!-- Hero -->
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Las arepas más sabrosas de la ciudad</h1>
+        <p>Recetas tradicionales, ingredientes frescos y entrega rápida. Ven a probar nuestras arepas rellenas o pide a domicilio.</p>
+        <a class="btn" href="#menu">Ver menú</a>
+      </div>
+      <div>
+        <img src="{% static 'images/arepa-hero.png' %}" alt="Arepas" loading="lazy"
+             style="width:100%; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,0.08);">
+      </div>
+    </section>
+
+    <!-- Menú -->
+    <section id="menu" class="menu-section">
+      <h2>Menú de Arepas</h2>
+      <div class="menu-grid">
+
+        <!-- Producto 1 -->
+        <div class="card">
+          <img src="{% static 'images/arepa-queso.png' %}" alt="Arepa de Queso">
+          <h3>Arepa de Queso</h3>
+          <p>Arepa artesanal rellena de delicioso queso fundido.</p>
+          <p class="price">$6.000</p>
+          <button class="btn add-to-cart" data-name="Arepa de Queso" data-price="6000">Agregar</button>
+        </div>
+
+        <!-- Producto 2 -->
+        <div class="card">
+          <img src="{% static 'images/arepa-carne.png' %}" alt="Arepa con Carne">
+          <h3>Arepa con Carne</h3>
+          <p>Rellena de carne desmechada al mejor estilo casero.</p>
+          <p class="price">$8.000</p>
+          <button class="btn add-to-cart" data-name="Arepa con Carne" data-price="8000">Agregar</button>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="card">
+          <img src="{% static 'images/arepa-pollo.png' %}" alt="Arepa de Pollo">
+          <h3>Arepa de Pollo</h3>
+          <p>Pollo desmechado con verduras frescas.</p>
+          <p class="price">$7.500</p>
+          <button class="btn add-to-cart" data-name="Arepa de Pollo" data-price="7500">Agregar</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Sidebar Carrito -->
+    <aside class="cart-sidebar" id="cart">
+      <div class="cart-header">
+        <h3>Tu pedido</h3>
+        <button class="close-cart">&times;</button>
+      </div>
+
+      <ul class="cart-items"></ul>
+
+      <div class="cart-footer">
+        <p><strong>Total:</strong> <span id="cart-total">$0</span></p>
+        <button class="btn checkout-btn" data-telefono="573101234567">
+          Finalizar pedido
+        </button>
+      </div>
+    </aside>
+
+    <!-- Botón flotante Carrito -->
+    <button class="cart-toggle">🛒 <span class="cart-count">0</span></button>
+
+    <!-- Testimonios -->
+    <section id="testimonials" class="testimonials">
+      <h2>Lo que dicen nuestros clientes</h2>
+      <div class="testimonials-grid">
+        <blockquote class="testimonial">
+          <p>"Las mejores arepas que he probado en mi vida. Sabor auténtico!"</p>
+          <cite>- Juan P.</cite>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>"El servicio a domicilio fue rapidísimo y llegaron calientes 👌"</p>
+          <cite>- Ana G.</cite>
+        </blockquote>
+        <blockquote class="testimonial">
+          <p>"Recomiendo la de pollo con queso, ¡una delicia imperdible!"</p>
+          <cite>- Luis R.</cite>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <!-- JS -->
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
