@@ -16,7 +16,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'arepas',
-    'rest_framework',
+    'rest_framework',   
 ]
 
 MIDDLEWARE = [

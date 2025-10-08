@@ -6,6 +6,7 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('arepas.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),  # 👈 agrega login/logout/password_reset
 ]
 
 # Servir archivos media y static durante desarrollo (DEBUG=True).
