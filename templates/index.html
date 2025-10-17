@@ -1,137 +1,217 @@
-<!doctype html>
+{% load static %}
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Fábrica de Arepas</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fábrica Arepas Doña Diana</title>
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-
-  <!-- CSS -->
-  {% load static %}
+  <!-- 🔹 CSS -->
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
-  <!-- Header -->
-  <header class="site-header container"> 
-    <a class="logo" href="#">
-      <img src="{% static 'images/logo.png' %}" alt="Logo Arepas">
+  <!-- 🔹 Header -->
+  <header class="site-header container">
+    <a href="#" class="logo">
+      <img src="{% static 'img/logo.png' %}" alt="Logo Arepas Doña Diana">
       <span class="site-title">Fábrica Arepas Doña Diana</span>
     </a>
+
+    <button class="nav-toggle" onclick="document.querySelector('.site-nav').classList.toggle('open')">☰</button>
+
     <nav class="site-nav">
       <ul>
         <li><a href="#menu">Menú</a></li>
-        <li><a href="#about">Nosotros</a></li>
-        <li><a href="#testimonials">Opiniones</a></li>
-        <li><a href="#contact">Contacto</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
+
+    <button class="cart-toggle" onclick="toggleCart()">
+      🛒 <span class="cart-count" id="cart-count">0</span>
+    </button>
   </header>
 
-  <!-- Botón flotante WhatsApp -->
-  <a href="https://wa.me/573101234567?text=Hola%20quiero%20hacer%20un%20pedido%20🍽️" 
-     class="whatsapp-float" target="_blank">
+  <!-- 🔹 Hero principal -->
+  <section class="hero container">
+    <div class="hero-text">
+      <h1>Las arepas más sabrosas de la ciudad</h1>
+      <p>Recetas tradicionales, ingredientes frescos y entrega rápida.<br>
+      Ven a probar nuestras arepas rellenas o pide a domicilio.</p>
+      <a href="#menu" class="btn">Ver menú</a>
+    </div>
+    <img class="hero-img  " src="{% static 'img/arepa-hero.png' %}" alt="Arepas artesanales" class="hero-img">
+  </section>
+
+  <!-- 🔹 Menú -->
+  <section id="menu" class="menu-section container">
+    <h2>Menú de Arepas</h2>
+    <div class="menu-grid">
+
+      <div class="card">
+        <img src="{% static 'img/arepa-queso.png' %}" alt="Arepa de queso">
+        <h3>Arepa de Queso</h3>
+        <p>Arepa artesanal rellena de delicioso queso fundido.</p>
+        <p class="price">$6.000</p>
+        <button class="btn add-to-cart" onclick="addToCart('Arepa de Queso', 6000)">Agregar</button>
+      </div>
+
+      <div class="card">
+        <img src="{% static 'img/arepa-carne.png' %}" alt="Arepa con carne">
+        <h3>Arepa con Carne</h3>
+        <p>Rellena de carne desmechada al mejor estilo casero.</p>
+        <p class="price">$8.000</p>
+        <button class="btn add-to-cart" onclick="addToCart('Arepa con Carne', 8000)">Agregar</button>
+      </div>
+
+      <div class="card">
+        <img src="{% static 'img/arepa-pollo.png' %}" alt="Arepa de pollo">
+        <h3>Arepa de Pollo</h3>
+        <p>Pollo desmechado con verduras frescas y un toque de queso.</p>
+        <p class="price">$7.500</p>
+        <button class="btn add-to-cart" onclick="addToCart('Arepa de Pollo', 7500)">Agregar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 🔹 Opiniones -->
+  <section id="opiniones" class="testimonials container">
+    <h2>Lo que dicen nuestros clientes</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p>"Las mejores arepas que he probado en mi vida. Sabor auténtico."</p>
+        <cite>- Juan P.</cite>
+      </div>
+      <div class="testimonial">
+        <p>"El servicio a domicilio fue rapidísimo y llegaron calientes 🔥"</p>
+        <cite>- Ana G.</cite>
+      </div>
+      <div class="testimonial">
+        <p>"Recomiendo la de pollo con queso, una delicia imperdible."</p>
+        <cite>- Luis R.</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 Footer -->
+  <footer class="site-footer">
+    <p>© 2025 Fábrica Arepas Doña Diana - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- 🛒 Carrito lateral -->
+  <aside id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Tu pedido</h3>
+      <button onclick="toggleCart()">✖</button>
+    </div>
+
+    <ul id="cart-items" class="cart-items"></ul>
+
+    <div class="cart-footer">
+      <label for="direccion">📍 Dirección (opcional):</label>
+      <input type="text" id="direccion" placeholder="Ej. Calle 123 #45-67, Medellín">
+      <button onclick="obtenerUbicacion()">Detectar mi ubicación</button>
+
+      <div id="total">Total: $0</div>
+      <button class="btn" onclick="finalizarPedido()">Finalizar pedido</button>
+    </div>
+  </aside>
+
+  <!-- 💬 Botón flotante WhatsApp -->
+  <a href="https://wa.me/573001234567" class="whatsapp-float" target="_blank" title="Chatea con nosotros">
     💬
   </a>
 
-  <!-- Hero -->
-  <main class="container">
-    <section class="hero">
-      <div>
-        <h1>Las arepas más sabrosas de la ciudad</h1>
-        <p>Recetas tradicionales, ingredientes frescos y entrega rápida. Ven a probar nuestras arepas rellenas o pide a domicilio.</p>
-        <a class="btn" href="#menu">Ver menú</a>
-      </div>
-      <div>
-        <img src="{% static 'images/arepa-hero.png' %}" alt="Arepas" loading="lazy"
-             style="width:100%; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,0.08);">
-      </div>
-    </section>
+  <!-- 🔹 Scripts -->
+  <script>
+    let cart = [];
+    const cartSidebar = document.getElementById("cart-sidebar");
+    const cartCount = document.getElementById("cart-count");
+    const cartItems = document.getElementById("cart-items");
+    const totalElement = document.getElementById("total");
 
-        <!-- Sección Registro 
-    <section id="registro" class="registro-section container" style="margin-top:50px; padding:40px; background:#f9f9f9; border-radius:12px;">
-      <h1>Bienvenido a Fábrica de Arepas</h1>
-      <li><a href="{% url 'registro' %}" target="_blank">Registro</a></li>
-    </section>-->
+    // 🛒 Mostrar/Ocultar carrito
+    function toggleCart() {
+      cartSidebar.classList.toggle("open");
+    }
 
+    // 🛒 Agregar al carrito
+    function addToCart(nombre, precio) {
+      const item = cart.find(i => i.nombre === nombre);
+      if (item) item.cantidad++;
+      else cart.push({ nombre, precio, cantidad: 1 });
+      actualizarCarrito();
+    }
 
-    <!-- Menú -->
-    <section id="menu" class="menu-section">
-      <h2>Menú de Arepas</h2>
-      <div class="menu-grid">
+    // 🔁 Actualizar carrito
+    function actualizarCarrito() {
+      cartItems.innerHTML = "";
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.precio * item.cantidad;
+        cartItems.innerHTML += `
+          <li>
+            ${item.nombre} x${item.cantidad}
+            <div>
+              <button onclick="cambiarCantidad(${index}, 1)">+</button>
+              <button onclick="cambiarCantidad(${index}, -1)">-</button>
+              <button class="remove-item" onclick="eliminarItem(${index})">🗑️</button>
+            </div>
+          </li>`;
+      });
+      totalElement.textContent = "Total: $" + total.toLocaleString();
+      cartCount.textContent = cart.reduce((a, i) => a + i.cantidad, 0);
+    }
 
-        <!-- Producto 1 -->
-        <div class="card">
-          <img src="{% static 'images/arepa-queso.png' %}" alt="Arepa de Queso">
-          <h3>Arepa de Queso</h3>
-          <p>Arepa artesanal rellena de delicioso queso fundido.</p>
-          <p class="price">$6.000</p>
-          <button class="btn add-to-cart" data-name="Arepa de Queso" data-price="6000">Agregar</button>
-        </div>
+    // ➕➖ Cambiar cantidad
+    function cambiarCantidad(index, delta) {
+      cart[index].cantidad += delta;
+      if (cart[index].cantidad <= 0) cart.splice(index, 1);
+      actualizarCarrito();
+    }
 
-        <!-- Producto 2 -->
-        <div class="card">
-          <img src="{% static 'images/arepa-carne.png' %}" alt="Arepa con Carne">
-          <h3>Arepa con Carne</h3>
-          <p>Rellena de carne desmechada al mejor estilo casero.</p>
-          <p class="price">$8.000</p>
-          <button class="btn add-to-cart" data-name="Arepa con Carne" data-price="8000">Agregar</button>
-        </div>
+    // 🗑️ Eliminar producto
+    function eliminarItem(index) {
+      cart.splice(index, 1);
+      actualizarCarrito();
+    }
 
-        <!-- Producto 3 -->
-        <div class="card">
-          <img src="{% static 'images/arepa-pollo.png' %}" alt="Arepa de Pollo">
-          <h3>Arepa de Pollo</h3>
-          <p>Pollo desmechado con verduras frescas.</p>
-          <p class="price">$7.500</p>
-          <button class="btn add-to-cart" data-name="Arepa de Pollo" data-price="7500">Agregar</button>
-        </div>
+    // 🌍 Obtener ubicación del usuario
+    function obtenerUbicacion() {
+      if (!navigator.geolocation) {
+        alert("Tu navegador no soporta geolocalización");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          document.getElementById("direccion").value =
+            `Ubicación detectada: ${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+        },
+        () => alert("No se pudo obtener tu ubicación. Por favor, permite el acceso.")
+      );
+    }
 
-      </div>
-    </section>
-
-    <!-- Sidebar Carrito -->
-    <aside class="cart-sidebar" id="cart">
-      <div class="cart-header">
-        <h3>Tu pedido</h3>
-        <button class="close-cart">&times;</button>
-      </div>
-
-      <ul class="cart-items"></ul>
-
-      <div class="cart-footer">
-        <p><strong>Total:</strong> <span id="cart-total">$0</span></p>
-        <button class="btn checkout-btn" data-telefono="573101234567">
-          Finalizar pedido
-        </button>
-      </div>
-    </aside>
-
-    <!-- Botón flotante Carrito -->
-    <button class="cart-toggle">🛒 <span class="cart-count">0</span></button>
-
-    <!-- Testimonios -->
-    <section id="testimonials" class="testimonials">
-      <h2>Lo que dicen nuestros clientes</h2>
-      <div class="testimonials-grid">
-        <blockquote class="testimonial">
-          <p>"Las mejores arepas que he probado en mi vida. Sabor auténtico!"</p>
-          <cite>- Juan P.</cite>
-        </blockquote>
-        <blockquote class="testimonial">
-          <p>"El servicio a domicilio fue rapidísimo y llegaron calientes 👌"</p>
-          <cite>- Ana G.</cite>
-        </blockquote>
-        <blockquote class="testimonial">
-          <p>"Recomiendo la de pollo con queso, ¡una delicia imperdible!"</p>
-          <cite>- Luis R.</cite>
-        </blockquote>
-      </div>
-    </section>
-  </main>
-
-  <!-- JS -->
-  <script src="{% static 'js/app.js' %}"></script>
+    // ✅ Enviar pedido por WhatsApp
+    function finalizarPedido() {
+      const direccion = document.getElementById("direccion").value;
+      if (cart.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+      }
+      let mensaje = "🫓 *Pedido Arepas Doña Diana*%0A%0A";
+      cart.forEach(i => {
+        mensaje += `• ${i.nombre} x${i.cantidad} - $${i.precio.toLocaleString()}%0A`;
+      });
+      mensaje += `%0A*Total:* $${cart.reduce((a, i) => a + i.precio * i.cantidad, 0).toLocaleString()}%0A`;
+      if (direccion) mensaje += `%0A📍 *Dirección:* ${encodeURIComponent(direccion)}`;
+      const url = `https://wa.me/573001234567?text=${mensaje}`;
+      window.open(url, "_blank");
+    }
+  </script>
 </body>
 </html>
