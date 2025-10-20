@@ -1,338 +1,335 @@
-/* =======================================================
-   FÁBRICA AREPAS DOÑA DIANA - ESTILOS PRINCIPALES
-   ======================================================= */
-
-/* ------------------------------
-   VARIABLES DE COLOR Y FUENTE
---------------------------------*/
+/* Variables CSS */
 :root {
-  --brand-yellow: #ffc107;
-  --brand-brown: #5c3a00;
-  --brand-cream: #fff6ec;
-  --brand-light: #fffaf4;
-  --on-yellow: #3b2600;
-  --text: #2e2e2e;
-  --muted: #5a5a5a;
-  --bg-cream: #fff9f3;
-  --container-max: 1200px;
-  --radius: 14px;
-  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  --transition: all 0.25s ease;
+  --primary-color: #2c3e50; /* Gris oscuro elegante */
+  --secondary-color: #ecf0f1; /* Gris muy claro */
+  --accent-color: #e74c3c; /* Rojo suave */
+  --text-color: #34495e; /* Gris suave */
+  --background-color: #fff; /* Blanco limpio */
+  --font-family-main: 'Poppins', sans-serif;
+  --font-family-secondary: 'Open Sans', sans-serif;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --transition-speed: 0.3s;
 }
 
-/* ------------------------------
-   RESET BÁSICO
---------------------------------*/
+/* Reset global */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
-  font-family: "Open Sans", sans-serif;
-  background: var(--brand-light);
-  color: var(--text);
+  font-family: var(--font-family-secondary);
+  background-color: var(--background-color);
+  color: var(--text-color);
   line-height: 1.6;
 }
 
-/* ------------------------------
-   CONTENEDOR GENERAL
---------------------------------*/
-.container {
-  width: 90%;
-  max-width: var(--container-max);
-  margin: 0 auto;
+/* Estilos generales */
+a {
+  text-decoration: none;
 }
 
-/* ------------------------------
-   NAVBAR
---------------------------------*/
-header {
-  background: #fff;
-  box-shadow: var(--shadow);
-  position: sticky;
-  top: 0;
-  z-index: 100;
+button {
+  background-color: var(--primary-color);
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color var(--transition-speed);
+  box-shadow: var(--box-shadow);
 }
 
-.navbar {
+button:hover {
+  background-color: var(--accent-color);
+}
+
+/* Header */
+.site-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.9rem 0;
+  padding: 30px 40px;
+  background-color: var(--background-color);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-.navbar img.logo {
-  height: 45px;
+.site-header .logo img {
+  width: 140px;
 }
 
-.nav-links {
+.site-header .site-title {
+  font-family: var(--font-family-main);
+  font-size: 24px;
+  color: var(--primary-color);
+  margin-left: 10px;
+}
+
+.site-nav ul {
   display: flex;
-  align-items: center;
-  gap: 1.8rem;
+  list-style: none;
+  gap: 30px;
 }
 
-.nav-links a {
-  text-decoration: none;
-  color: var(--text);
+.site-nav ul li {
+  font-size: 16px;
+}
+
+.site-nav ul li a {
+  color: var(--primary-color);
   font-weight: 600;
-  transition: var(--transition);
+  letter-spacing: 0.5px;
+  transition: color var(--transition-speed);
 }
 
-.nav-links a:hover {
-  color: var(--brand-brown);
+.site-nav ul li a:hover {
+  color: var(--accent-color);
 }
 
-/* =======================================================
-   SECCIÓN HERO (PORTADA)
-  /* =======================================================
-   HERO SECTION - CORRECCIÓN DE PROPORCIÓN
-======================================================= */
+/* Hero */
 .hero {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 2rem;
-  background: var(--bg-cream);
-  padding: 4rem 2rem;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  border-radius: 20px;
+  padding: 80px 40px;
+  background-color: var(--primary-color);
+  color: #fff;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
 }
 
 .hero-text {
-  flex: 1;
-  max-width: 480px;
+  max-width: 50%;
 }
 
-.hero-img {
-  flex: 1;
-  max-width: 480px;
-  border-radius: 20px;
-  object-fit: cover;
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease;
+.hero-text h1 {
+  font-family: var(--font-family-main);
+  font-size: 40px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
 }
 
-.hero-img:hover {
-  transform: scale(1.03);
+.hero-text p {
+  font-size: 18px;
+  line-height: 1.5;
+  margin-bottom: 30px;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .hero {
-    flex-direction: column;
-    text-align: center;
-    padding: 2rem 1rem;
-  }
-
-  .hero-img {
-    max-width: 320px;
-    width: 100%;
-  }
+.hero-text .btn {
+  background-color: var(--accent-color);
 }
 
-/* =======================================================
-   MENÚ DE AREPAS
-   ======================================================= */
+.hero img {
+  max-width: 50%;
+  border-radius: 10px;
+  box-shadow: var(--box-shadow);
+}
+
+/* Menú */
 .menu-section {
-  background: var(--brand-light);
-  padding: 3rem 0;
+  padding: 80px 40px;
+  background-color: var(--secondary-color);
+  text-align: center;
 }
 
 .menu-section h2 {
-  font-family: "Poppins", sans-serif;
-  color: var(--brand-brown);
-  text-align: center;
-  font-size: 1.8rem;
-  margin-bottom: 2rem;
+  font-family: var(--font-family-main);
+  font-size: 32px;
+  color: var(--primary-color);
+  margin-bottom: 50px;
 }
 
-.cards {
+.menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 40px;
 }
 
 .card {
-  background: #fff;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background-color: #fff;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: var(--transition);
+  padding: 25px;
+  transition: transform var(--transition-speed);
 }
 
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-10px);
 }
 
 .card img {
   width: 100%;
-  height: 170px;
-  object-fit: cover;
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
 }
 
-.card-body {
-  padding: 1rem;
-  flex-grow: 1;
+.card h3 {
+  font-family: var(--font-family-main);
+  font-size: 22px;
+  color: var(--primary-color);
+  margin-bottom: 10px;
 }
 
-.card-body h3 {
-  color: var(--brand-brown);
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+.card p {
+  font-size: 16px;
+  color: var(--text-color);
+  margin-bottom: 15px;
 }
 
-.card-body p {
-  font-size: 0.9rem;
-  color: var(--muted);
-  margin-bottom: 0.8rem;
+.price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-color);
 }
 
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 1rem 1rem;
+.card .btn {
+  width: 100%;
+  margin-top: 20px;
 }
 
-.card-footer span {
-  font-weight: bold;
-  color: var(--brand-brown);
-}
-
-.card-footer button {
-  background: var(--brand-yellow);
-  color: var(--on-yellow);
-  border: none;
-  border-radius: 10px;
-  padding: 0.4rem 1rem;
-  cursor: pointer;
-  font-weight: 600;
-  transition: var(--transition);
-}
-
-.card-footer button:hover {
-  background: #e4a92f;
-}
-
-/* =======================================================
-   TESTIMONIOS
-   ======================================================= */
+/* Opiniones */
 .testimonials {
-  background: var(--bg-cream);
-  padding: 3rem 1rem;
+  padding: 80px 40px;
+  background-color: var(--background-color);
 }
 
 .testimonials h2 {
+  font-family: var(--font-family-main);
+  font-size: 32px;
   text-align: center;
-  color: var(--brand-brown);
-  font-family: "Poppins", sans-serif;
-  margin-bottom: 2rem;
+  color: var(--primary-color);
+  margin-bottom: 50px;
 }
 
-.testimonial-grid {
+.testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 30px;
 }
 
 .testimonial {
-  background: #fff;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 1rem;
-  font-style: italic;
+  background-color: #f9f9f9;
+  padding: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
   text-align: center;
-  position: relative;
 }
 
-.testimonial::before {
-  content: "“";
-  font-size: 2rem;
-  color: var(--brand-yellow);
-  position: absolute;
-  left: 10px;
-  top: 10px;
+.testimonial p {
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text-color);
+  margin-bottom: 20px;
 }
 
-/* =======================================================
-   CARRITO / PEDIDO
-   ======================================================= */
+.testimonial cite {
+  display: block;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--primary-color);
+  color: #fff;
+  text-align: center;
+  padding: 30px;
+}
+
+.site-footer p {
+  font-size: 14px;
+  color: var(--secondary-color);
+}
+
+/* Carrito lateral */
 .cart-sidebar {
   position: fixed;
-  right: 0;
   top: 0;
-  height: 100vh;
-  width: 280px;
-  background: #fff;
-  box-shadow: -3px 0 15px rgba(0, 0, 0, 0.1);
-  padding: 1rem;
+  right: -380px;
+  width: 300px;
+  height: 100%;
+  background-color: #fff;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+  transition: right var(--transition-speed);
+  padding: 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  z-index: 200;
+}
+
+.cart-sidebar.open {
+  right: 0;
 }
 
 .cart-header {
-  font-weight: bold;
-  font-size: 1.1rem;
-  margin-bottom: 1rem;
-  color: var(--brand-brown);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .cart-footer {
-  border-top: 1px solid #ddd;
-  padding-top: 1rem;
-  text-align: right;
+  margin-top: auto;
 }
 
+.cart-footer label,
 .cart-footer button {
-  background: var(--brand-yellow);
-  border: none;
-  border-radius: 10px;
-  padding: 0.6rem 1rem;
-  color: var(--on-yellow);
-  font-weight: bold;
-  cursor: pointer;
-  transition: var(--transition);
+  font-size: 16px;
 }
 
-.cart-footer button:hover {
-  background: #e4a92f;
-}
-
-/* =======================================================
-   FOOTER
-   ======================================================= */
-footer {
-  background: var(--brand-brown);
+/* WhatsApp Button */
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25D366;
   color: #fff;
-  text-align: center;
-  padding: 1.2rem;
-  font-size: 0.9rem;
+  border-radius: 50%;
+  font-size: 28px;
+  padding: 18px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--transition-speed);
 }
 
-/* =======================================================
-   RESPONSIVE GENERAL
-   ======================================================= */
-@media (max-width: 600px) {
-  .nav-links {
-    display: none;
+.whatsapp-float:hover {
+  background-color: #128C7E;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .cards {
+  .site-nav {
+    display: none;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .site-nav.open {
+    display: block;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    max-width: 100%;
+    margin-bottom: 30px;
+  }
+
+  .menu-grid {
     grid-template-columns: 1fr;
   }
 
-  .cart-sidebar {
-    width: 100%;
+  .card {
+    padding: 20px;
   }
 }
